@@ -1,0 +1,1734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 Self-Test</title>
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;min-height:100%}
+body{background:#080e1b;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:640px;padding:10px}
+button{font-family:inherit}
+
+/* Dark Revision-Hub style app */
+.qz-app { background: #0d1526; color: #e9eef7; border-radius: 24px; padding: 18px 16px 22px; font: inherit; }
+.qz-brand { display: flex; align-items: center; gap: 12px; padding: 4px 2px 14px; }
+.qz-logo { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #10b981, #0d9488); display: flex; align-items: center; justify-content: center; font-size: 24px; flex: none; }
+.qz-bname { font-size: 19px; font-weight: 800; color: #f2f6fc; }
+.qz-bsub { font-size: 12.5px; color: #8fa0b8; margin-top: 2px; }
+
+.qz-panel { background: #16203a; border: 1px solid #243352; border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+.qz-examrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qz-pill { background: #0b3d2e; color: #34d399; font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 20px; border: 1px solid #14532d; }
+.qz-qcount { color: #e9eef7; font-weight: 600; font-size: 15px; }
+.qz-toolsrow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.qz-timer { display: inline-flex; align-items: center; gap: 7px; background: #3a2a10; color: #fbbf24; border: 1px solid #6b4d16; font-weight: 700; font-size: 15px; padding: 8px 14px; border-radius: 12px; font-variant-numeric: tabular-nums; }
+.qz-iconbtn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2c3d5f; background: #1b2745; color: #b7c3d8; font-size: 19px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.qz-iconbtn:active { background: #243352; }
+.qz-marked { background: #3a2a10; border-color: #6b4d16; }
+
+.qz-track { height: 8px; background: #1b2745; border-radius: 6px; overflow: hidden; margin: 4px 0 14px; }
+.qz-track span { display: block; height: 100%; background: linear-gradient(90deg, #10b981, #2dd4bf); border-radius: 6px; transition: width .3s; }
+.qz-trackhero { background: rgba(255,255,255,.18); }
+
+.qz-qcard { background: #16203a; border: 1px solid #243352; border-radius: 18px; padding: 16px 14px; scroll-margin-top: 12px; }
+.qz-qlabelrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qz-qlabel { font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #7d8ca6; font-weight: 700; }
+.qz-qid { font-size: 12px; font-weight: 700; color: #9db4d8; background: #1b2745; border: 1px solid #2c3d5f; padding: 3px 10px; border-radius: 10px; }
+.qz-stem { font-size: 19px; font-weight: 700; line-height: 1.5; color: #f2f6fc; margin: 2px 0 14px; white-space: pre-line; overflow-wrap: anywhere; }
+
+.qz-opts { display: flex; flex-direction: column; gap: 10px; }
+.qz-opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; text-align: start; padding: 10px 14px; border: 1.5px solid #2c3d5f; border-radius: 14px; background: #1b2745; color: #e9eef7; font: inherit; font-size: 16px; cursor: pointer; }
+.qz-tag { flex: none; width: 34px; height: 34px; border-radius: 10px; background: #0d1526; border: 1px solid #2c3d5f; color: #9db4d8; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.qz-otxt { flex: 1; overflow-wrap: anywhere; line-height: 1.45; }
+.qz-radio { flex: none; width: 22px; height: 22px; border: 2px solid #3a4d75; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; }
+.qz-sq + .qz-otxt + .qz-radio, .qz-opt .qz-radio { }
+.qz-picked { border-color: #10b981; background: #123527; }
+.qz-picked .qz-tag { background: #10b981; border-color: #10b981; color: #04261a; }
+.qz-picked .qz-radio { border-color: #10b981; background: #10b981; }
+.qz-picked .qz-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #04261a; }
+.qz-right { border-color: #10b981; background: #123527; }
+.qz-right .qz-tag { background: #10b981; border-color: #10b981; color: #04261a; }
+.qz-right .qz-radio { border-color: #10b981; background: #10b981; color: #04261a; }
+.qz-wrong { border-color: #ef4444; background: #3a1720; }
+.qz-wrong .qz-tag { background: #ef4444; border-color: #ef4444; color: #fff; }
+.qz-wrong .qz-radio { border-color: #ef4444; background: #ef4444; color: #fff; }
+
+.qz-items { display: flex; flex-direction: column; gap: 12px; }
+.qz-item { border-top: 1px dashed #2c3d5f; padding-top: 12px; }
+.qz-item:first-child { border-top: 0; padding-top: 0; }
+.qz-itxt { margin-bottom: 8px; overflow-wrap: anywhere; line-height: 1.5; color: #dbe4f2; }
+.qz-ilb { margin-inline-end: 8px; color: #7d8ca6; }
+.qz-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qz-chip { min-height: 44px; padding: 8px 16px; border-radius: 22px; border: 1.5px solid #2c3d5f; background: #1b2745; color: #e9eef7; font: inherit; font-size: 15px; cursor: pointer; }
+.qz-chip.qz-picked { border-color: #10b981; background: #123527; font-weight: 700; }
+.qz-chip.qz-right { border-color: #10b981; background: #123527; font-weight: 700; }
+.qz-chip.qz-wrong { border-color: #ef4444; background: #3a1720; font-weight: 700; }
+.qz-fix { margin-top: 6px; font-size: 13px; color: #34d399; font-weight: 600; }
+
+.qz-expl { margin-top: 14px; border-top: 1px solid #243352; padding-top: 12px; }
+.qz-res { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.qz-resok { color: #34d399; }
+.qz-resbad { color: #f87171; }
+.qz-ans { margin-bottom: 10px; overflow-wrap: anywhere; color: #e9eef7; }
+.qz-ar { background: #1b2745; border-inline-start: 4px solid #10b981; border-radius: 10px; padding: 10px 12px; line-height: 1.9; color: #dbe4f2; text-align: start; }
+
+.qz-navrow { display: flex; gap: 10px; margin-top: 16px; }
+.qz-prev { flex: 1; min-height: 52px; border-radius: 14px; border: 1.5px solid #2c3d5f; background: #16203a; color: #8fa0b8; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.qz-prev:disabled { opacity: .35; cursor: default; }
+.qz-next { flex: 1.4; min-height: 52px; border-radius: 14px; border: 0; background: linear-gradient(135deg, #10b981, #0d9488); color: #04261a; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.qz-next:disabled { opacity: .35; cursor: default; }
+.qz-wide { width: 100%; flex: none; }
+.qz-hint { text-align: center; font-size: 13px; color: #7d8ca6; margin-top: 10px; }
+
+.qz-overlay { position: fixed; inset: 0; background: rgba(4, 8, 18, .72); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.qz-sheet { background: #16203a; border: 1px solid #243352; border-radius: 20px 20px 0 0; width: 100%; max-width: 640px; max-height: 78%; overflow: auto; padding: 16px; }
+.qz-sheethead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 16px; }
+.qz-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: #8fa0b8; margin-bottom: 12px; }
+.qz-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.qz-lg { width: 12px; height: 12px; border-radius: 4px; display: inline-block; background: #1b2745; border: 1px solid #2c3d5f; }
+.qz-lgdone { background: #10b981; border-color: #10b981; }
+.qz-lgmark { background: #fbbf24; border-color: #fbbf24; }
+.qz-lgcur { background: transparent; border-color: #2dd4bf; box-shadow: 0 0 0 2px #2dd4bf44; }
+.qz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.qz-gcell { min-height: 46px; border-radius: 12px; border: 1.5px solid #2c3d5f; background: #1b2745; color: #b7c3d8; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.qz-gdone { background: #123527; border-color: #10b981; color: #34d399; }
+.qz-gmark { box-shadow: inset 0 -4px 0 #fbbf24; }
+.qz-gcur { border-color: #2dd4bf; color: #2dd4bf; }
+
+.qz-hero { background: linear-gradient(135deg, #10b981, #0d9488); color: #fff; border-radius: 20px; padding: 26px 18px; text-align: center; margin: 4px 0 16px; }
+.qz-hemoji { font-size: 50px; line-height: 1.1; }
+.qz-hscore { font-size: 52px; font-weight: 800; margin: 8px 0 12px; }
+.qz-hmsg { font-size: 15.5px; font-weight: 600; margin-top: 12px; }
+.qz-htime { font-size: 13.5px; opacity: .92; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.qz-wl { background: #3a1720; border: 1.5px solid #ef4444; border-radius: 16px; padding: 14px; margin-bottom: 8px; }
+.qz-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.qz-jump { min-height: 44px; padding: 6px 12px; border: 1px solid #ef4444; background: #1b2745; color: #fca5a5; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.qz-sechd { font-size: 20px; font-weight: 800; margin: 18px 0 4px; color: #f2f6fc; }
+.qz-secname { color: #34d399; font-weight: 700; font-size: 12.5px; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .8px; }
+.qz-how { font-size: 14.5px; line-height: 1.8; color: #b7c3d8; margin: 10px 0; }
+.qz-arhow { color: #9db4d8; }
+.qz-foot { margin-top: 18px; }
+.qz-gradenow { width: 100%; margin-top: 14px; min-height: 50px; border-radius: 14px; border: 1.5px solid #6b4d16; background: #3a2a10; color: #fbbf24; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.qz-unans { background: #3a2a10; border: 1.5px solid #6b4d16; color: #fbbf24; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-weight: 600; line-height: 1.6; }
+.qz-gbtns { display: flex; gap: 10px; margin-top: 14px; }
+
+@media (min-width: 768px) {
+    .qz-app { padding: 24px 26px 28px; }
+    .qz-stem { font-size: 21px; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const QUESTIONS = [
+ {
+  "id": "3.1-Q1",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "mc",
+  "stem": "Choose the one case in which availability is compromised.",
+  "options": [
+   "A cyberattack caused a website to go down.",
+   "Incorrect data was entered because of a keyboard typing error.",
+   "Personal information was leaked because of a malware infection."
+  ],
+  "answer": "A",
+  "answerIndex": 0,
+  "explain": "الإتاحة (Availability) معناها إن المعلومة موجودة ومتاحة وقت ما تحتاجها. لما هجوم يوقّع الموقع، الخدمة بتقف ومحدش يقدر يوصل للمعلومة، فالإتاحة هي اللي اتضررت. الكتابة الغلط بتضر السلامة (Integrity)، وتسريب المعلومات بيضر السرية (Confidentiality)."
+ },
+ {
+  "id": "3.1-Q2",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "multi",
+  "stem": "Choose all actions that violate the Unauthorized Computer Access Law.",
+  "options": [
+   "Illegally using another person's user ID and password to access a computer.",
+   "Storing a password that was obtained illegally on a computer.",
+   "Sharing a friend's user ID and password with someone else without the friend's permission.",
+   "Publishing a website that sells quasi-legal drugs or contains unlawful content."
+  ],
+  "answer": "A, B, C",
+  "answerIdx": [
+   0,
+   1,
+   2
+  ],
+  "explain": "قانون الوصول غير المصرح به بيمنع: الدخول بمعرف وباسورد حد تاني، تخزين باسورد اتجاب بطريقة غير قانونية، ومشاركة بيانات صاحبك من غير إذنه. أما نشر موقع فيه محتوى غير قانوني فهو جريمة شبكية تانية (مش دخول غير مصرح به)، فمش داخل تحت القانون ده."
+ },
+ {
+  "id": "3.1-Q3",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "tf",
+  "tlabel": "Write the term",
+  "stem": "What do we call the act of properly managing information and keeping it safe?",
+  "choices": [
+   "Information security",
+   "Information integrity",
+   "Access control",
+   "Network security"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "The act of properly managing information and keeping it safe",
+    "answer": "Information security"
+   }
+  ],
+  "explain": "أمن المعلومات (Information security) هو إدارة المعلومة بشكل سليم والحفاظ على أمانها في نفس الوقت. السلامة (Integrity) عنصر واحد من عناصره، والتحكم في الوصول وسيلة لحمايته، وأمن الشبكة جزء منه بس مش المصطلح العام."
+ },
+ {
+  "id": "3.1-Q4",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Fill in the blanks: the three essential elements of information security are [1], [2] and [3].",
+  "choices": [
+   "Confidentiality",
+   "Integrity",
+   "Availability",
+   "Authenticity",
+   "Accountability"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Only authorized individuals can access the information",
+    "answer": "Confidentiality"
+   },
+   {
+    "label": "[2]",
+    "text": "The information is not destroyed, tampered with or erased",
+    "answer": "Integrity"
+   },
+   {
+    "label": "[3]",
+    "text": "Information can be accessed at any time when needed",
+    "answer": "Availability"
+   }
+  ],
+  "explain": "العناصر التلاتة الأساسية لأمن المعلومات هي السرية (Confidentiality) والسلامة (Integrity) والإتاحة (Availability)، وبنختصرها CIA. السرية = المصرح لهم بس يشوفوا، السلامة = البيانات مش بتتعدل ولا بتتمسح، الإتاحة = تقدر توصلها وقت ما تحتاجها."
+ },
+ {
+  "id": "3.1-Q5",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "tf",
+  "tlabel": "Matching",
+  "stem": "For each element of information security, choose the most appropriate measure from A to E.\n(1) Integrity   (2) Confidentiality   (3) Availability\n\nA. Report your arrival at work to the network administrator.\nB. Handle special data such as personal ID numbers in a room where only authorized personnel may enter.\nC. Keep logs of data access and modifications to enable traceability.\nD. Install backup power supplies for all devices in critical information systems, in preparation for power outages.\nE. Run malware in order to always have access to important information.",
+  "choices": [
+   "A. Report arrival at work",
+   "B. Special data in an authorized room",
+   "C. Logs of access and modifications",
+   "D. Backup power for critical systems",
+   "E. Run malware for access"
+  ],
+  "items": [
+   {
+    "label": "(1) Integrity",
+    "text": "Choose the measure that protects integrity",
+    "answer": "C. Logs of access and modifications"
+   },
+   {
+    "label": "(2) Confidentiality",
+    "text": "Choose the measure that protects confidentiality",
+    "answer": "B. Special data in an authorized room"
+   },
+   {
+    "label": "(3) Availability",
+    "text": "Choose the measure that protects availability",
+    "answer": "D. Backup power for critical systems"
+   }
+  ],
+  "explain": "اللوجات بتسجل مين دخل وعدّل إيه، فبتخلي أي تعديل يبان وده حماية للسلامة. البيانات الحساسة في غرفة للمصرح لهم بس = سرية. مولّد كهرباء احتياطي للأنظمة الحيوية = النظام يفضل شغال فالإتاحة. A ملوش علاقة بالأمن، وE خطر مش إجراء حماية."
+ },
+ {
+  "id": "3.1-Q6",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Choose the terms that best fit the blanks [1] to [5] from the options A to H.\n\nWhen a third party without network access rights uses someone else's ID and password to illegally enter a computer system, it is called ([1]). Incidents have occurred in which individuals known as hackers or ([2]) have destroyed systems. Programs that destroy internal computer data or cause abnormal operations are called ([3]). Among these are ([4]), which disguise themselves as legitimate programs and silently infiltrate systems to attack, and ([5]), which replicate themselves and spread across the internet.\n\nA. Worm  B. Cracker  C. Unauthorized access  D. Trojan horse  E. Computer virus  F. Adware  G. Keylogger  H. Impersonation",
+  "choices": [
+   "Unauthorized access",
+   "Cracker",
+   "Computer virus",
+   "Trojan horse",
+   "Worm",
+   "Adware",
+   "Keylogger",
+   "Impersonation"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Entering a system with someone else's ID and password without permission",
+    "answer": "Unauthorized access"
+   },
+   {
+    "label": "[2]",
+    "text": "A person who destroys systems (with hackers)",
+    "answer": "Cracker"
+   },
+   {
+    "label": "[3]",
+    "text": "Programs that destroy data or cause abnormal operations",
+    "answer": "Computer virus"
+   },
+   {
+    "label": "[4]",
+    "text": "Disguises itself as a legitimate program and silently infiltrates",
+    "answer": "Trojan horse"
+   },
+   {
+    "label": "[5]",
+    "text": "Replicates itself and spreads across the internet",
+    "answer": "Worm"
+   }
+  ],
+  "explain": "الدخول بمعرف وباسورد حد تاني = وصول غير مصرح به (Unauthorized access). اللي بيكسر أنظمة عن قصد اسمه كراكر (Cracker). البرامج اللي بتخرب البيانات اسمها فيروسات كمبيوتر، ومنها حصان طروادة اللي بيتخفي في برنامج شكلها شرعي، والدودة (Worm) اللي بتتكاثر وتنتشر لوحدها على الإنترنت."
+ },
+ {
+  "id": "3.1-Q7",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "multi",
+  "stem": "Choose all items that present a risk of computer virus infection.",
+  "options": [
+   "An email attachment sent from a computer infected with a virus.",
+   "Connecting to a network infected with a virus.",
+   "A USB memory stick that was used on a computer infected with a virus.",
+   "A movie DVD played on a computer infected with a virus."
+  ],
+  "answer": "A, B, C",
+  "answerIdx": [
+   0,
+   1,
+   2
+  ],
+  "explain": "الفيروس بينتقل مع أي ملف أو وسيط فيه برنامج: مرفقات الإيميل، الشبكة المصابة، وفلاشة USB استخدمت على جهاز مصاب. أما DVD الفيلم فبيتشغل كمحتوى فيديو مش كبرنامج، فمش بينقل عدوى."
+ },
+ {
+  "id": "3.1-Q8",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "mc",
+  "stem": "Choose the one act that violates the Unauthorized Computer Access Law.",
+  "options": [
+   "Providing personal information to a third party without the individual's consent.",
+   "Taking a photo of a magazine page with a smartphone and uploading it to social media.",
+   "Acquiring a computer virus capable of automatically infiltrating networks.",
+   "Using another person's user ID and password without permission to buy products in an online shop."
+  ],
+  "answer": "D",
+  "answerIndex": 3,
+  "explain": "قانون الوصول غير المصرح به بيتكلم عن الدخول على النظام من غير حق. استخدام معرف وباسورد حد تاني من غير إذنه عشان تشتري = مخالفة واضحة. A مخالفة بيانات شخصية، B مخالفة حقوق نشر، C يتعامل معاه قوانين الفيروسات والجرائم الشبكية مش الوصول غير المصرح به."
+ },
+ {
+  "id": "3.1-Q9",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "tf",
+  "tlabel": "Matching",
+  "stem": "For each element of information security, choose the description from Group A and all applicable damages from Group B.\n\n(1) Confidentiality   (2) Integrity   (3) Availability\n\nGroup A\nA. Ensuring uninterrupted access to information when needed.\nB. Ensuring that only authorized individuals can access the information.\nC. Ensuring that information has not been destroyed, tampered with or deleted.\n\nGroup B\na. Eavesdropping on the network\nb. Service interruptions such as system downtime\nc. Password leakage\nd. Tampering with or destruction of information\ne. Information leakage\nf. Unauthorized use of computers or networks",
+  "items": [
+   {
+    "label": "(1)",
+    "text": "Confidentiality — description from Group A",
+    "answer": "B. Only authorized individuals can access",
+    "choices": [
+     "A. Uninterrupted access when needed",
+     "B. Only authorized individuals can access",
+     "C. Not destroyed, tampered with or deleted"
+    ]
+   },
+   {
+    "label": "(2)",
+    "text": "Integrity — description from Group A",
+    "answer": "C. Not destroyed, tampered with or deleted",
+    "choices": [
+     "A. Uninterrupted access when needed",
+     "B. Only authorized individuals can access",
+     "C. Not destroyed, tampered with or deleted"
+    ]
+   },
+   {
+    "label": "(3)",
+    "text": "Availability — description from Group A",
+    "answer": "A. Uninterrupted access when needed",
+    "choices": [
+     "A. Uninterrupted access when needed",
+     "B. Only authorized individuals can access",
+     "C. Not destroyed, tampered with or deleted"
+    ]
+   },
+   {
+    "label": "(1) Confidentiality",
+    "text": "Damage a. Eavesdropping on the network",
+    "answer": "Confidentiality",
+    "choices": [
+     "Confidentiality",
+     "Integrity",
+     "Availability"
+    ]
+   },
+   {
+    "label": "(1) Confidentiality",
+    "text": "Damage b. Service interruptions such as system downtime",
+    "answer": "Availability",
+    "choices": [
+     "Confidentiality",
+     "Integrity",
+     "Availability"
+    ]
+   },
+   {
+    "label": "(1) Confidentiality",
+    "text": "Damage c. Password leakage",
+    "answer": "Confidentiality",
+    "choices": [
+     "Confidentiality",
+     "Integrity",
+     "Availability"
+    ]
+   },
+   {
+    "label": "(1) Confidentiality",
+    "text": "Damage d. Tampering with or destruction of information",
+    "answer": "Integrity",
+    "choices": [
+     "Confidentiality",
+     "Integrity",
+     "Availability"
+    ]
+   },
+   {
+    "label": "(1) Confidentiality",
+    "text": "Damage e. Information leakage",
+    "answer": "Confidentiality",
+    "choices": [
+     "Confidentiality",
+     "Integrity",
+     "Availability"
+    ]
+   },
+   {
+    "label": "(1) Confidentiality",
+    "text": "Damage f. Unauthorized use of computers or networks",
+    "answer": "Availability",
+    "choices": [
+     "Confidentiality",
+     "Integrity",
+     "Availability"
+    ]
+   }
+  ],
+  "explain": "السرية = المصرح لهم بس يدخلوا، وضررها أي حاجة تخرج المعلومة لحد تاني (تنصت، تسريب باسورد، تسريب معلومات). السلامة = البيانات متتعدلش ولا تتمسح، وضررها التلاعب أو الإتلاف. الإتاحة = الوصول مضمون وقت الحاجة، وضررها وقف الخدمة أو الاستخدام غير المصرح به للشبكة اللي بيعطّلها."
+ },
+ {
+  "id": "3.1-Q10",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Choose the terms that best fit the blanks [1] to [4] from the options A to G.\n\n[1] A virus that displays advertisements the user did not intend to see is called ( ).\n[2] The act of illegally infiltrating a computer to tamper with, erase or steal data is called ( ).\n[3] Software that leaks data stored on a computer to the outside is called ( ).\n[4] Malicious software, including computer viruses and Trojan horses, is collectively called ( ).\n\nA. Malware  B. Keylogger  C. Adware  D. Cracking  E. Hacking  F. Phishing  G. Spyware",
+  "choices": [
+   "Malware",
+   "Keylogger",
+   "Adware",
+   "Cracking",
+   "Hacking",
+   "Phishing",
+   "Spyware"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Shows advertisements the user did not intend to see",
+    "answer": "Adware"
+   },
+   {
+    "label": "[2]",
+    "text": "Illegally infiltrating a computer to tamper with, erase or steal data",
+    "answer": "Cracking"
+   },
+   {
+    "label": "[3]",
+    "text": "Leaks data stored on a computer to the outside",
+    "answer": "Spyware"
+   },
+   {
+    "label": "[4]",
+    "text": "All malicious software, including viruses and Trojan horses",
+    "answer": "Malware"
+   }
+  ],
+  "explain": "الإعلانات اللي بتظهر غصب عنك = Adware. الدخول غير القانوني عشان تعدّل أو تمسح أو تسرق = Cracking. البرنامج اللي بيسرّب بيانات جهازك للخارج = Spyware. وكل البرامج الضارة مجتمعة = Malware."
+ },
+ {
+  "id": "3.1-Q11",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "mc",
+  "stem": "Choose the one correct statement about computer virus infection.",
+  "options": [
+   "As long as the computer is connected to a network, there is always a risk of infection by a computer virus.",
+   "If you do not connect to a computer or network and only transfer data using a USB memory stick, infection will not occur.",
+   "If you avoid accessing harmful or illegal websites, you will not get infected.",
+   "As long as you do not open emails, you are safe from infection."
+  ],
+  "answer": "A",
+  "answerIndex": 0,
+  "explain": "طول ما الجهاز متوصل بشبكة فيه احتمال عدوى، لأن الفيروس بينتقل مع أي ملف أو اتصال. الفلاشة نفسها وسيلة نقل، والمواقع الضارة مش الطريقة الوحيدة، ومجرد إنك مش بتفتح إيميلات مش معناه إنك في أمان (المرفقات والتحميلات والشبكة كلها مخاطر)."
+ },
+ {
+  "id": "3.1-Q12",
+  "sec": "Lesson 3-1 · Threats and Countermeasures [1]",
+  "kind": "multi",
+  "stem": "Which of these are network-based crimes? (choose all)",
+  "options": [
+   "Logging in to a computer with someone else's user ID and password.",
+   "Posting defamatory statements about a classmate on a public forum.",
+   "Selling counterfeit software through an online store.",
+   "Searching a company's trash for discarded documents."
+  ],
+  "answer": "B, C",
+  "answerIdx": [
+   1,
+   2
+  ],
+  "explain": "الجرائم الشبكية هي اللي بتتعمل على الشبكة نفسها: نشر كلام فيه تشهير على منتدى، وبيع برامج مقلدة في متجر أونلاين. الدخول بمعرف حد تاني مخالفة لقانون الوصول غير المصرح به، والتفتيش في زبالة الشركة (Dumpster diving) مش جريمة شبكية."
+ },
+ {
+  "id": "3.2-Q1",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "mc",
+  "stem": "Choose the one incorrect statement about password best practice.",
+  "options": [
+   "Do not reuse the same password across multiple services.",
+   "It is best to keep using the default password that was initially assigned.",
+   "Combine letters, numbers and symbols when creating a password.",
+   "Avoid easily guessable information such as your name or birthday."
+  ],
+  "answer": "B",
+  "answerIndex": 1,
+  "explain": "الباسورد الافتراضي (default) لازم يتغير أول ما تاخده، لأنه معروف ومكتوب في أوراق وممكن حد يلاقيه. باقي النصايح صح: متستخدمش نفس الباسورد في كل حاجة، وخلط حروف وأرقام ورموز بيقوّي الباسورد، واسمك أو تاريخ ميلادك سهل التخمين."
+ },
+ {
+  "id": "3.2-Q2",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "multi",
+  "stem": "Choose all correct statements about one-time passwords.",
+  "options": [
+   "If a one-time password is leaked, it can easily lead to unauthorized access.",
+   "Using a one-time password strengthens overall security.",
+   "A one-time password has a limited usage time and becomes invalid after it expires.",
+   "It can prevent unauthorized access using leaked passwords."
+  ],
+  "answer": "B, C, D",
+  "answerIdx": [
+   1,
+   2,
+   3
+  ],
+  "explain": "الباسورد لمرة واحدة بيستخدم مرة واحدة وبينتهي وقته، فلو حد شافه مش هيعرف يستخدمه تاني، وده بيقوّي الأمان ويمنع الدخول بباسورد مسرّب. عشان كده A غلط: الباسورد لمرة واحدة ما ينفعش يتعاد استخدامه."
+ },
+ {
+  "id": "3.2-Q3",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "mc",
+  "stem": "Choose the one correct example of biometric authentication.",
+  "options": [
+   "Authentication using a user ID and password assigned to each individual.",
+   "Authentication using an SMS sent to a smartphone.",
+   "Authentication by scanning a fingerprint on a sensor.",
+   "Authentication using a one-time password."
+  ],
+  "answer": "C",
+  "answerIndex": 2,
+  "explain": "المصادقة الحيوية (Biometric) بتعتمد على صفة في جسمك زي بصمة الإصبع أو الوش أو قزحية العين. اسم المستخدم والباسورد = شيء تعرفه (knowledge)، والرسالة على الموبايل أو الباسورد لمرة واحدة = شيء تملكه (possession)."
+ },
+ {
+  "id": "3.2-Q4",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "tf",
+  "tlabel": "Write the answer",
+  "stem": "If a password can use the digits 0 to 9 and the lowercase letters a to z, how many different combinations are there for a 3-character password? Give your answer in the form aⁿ.",
+  "choices": [
+   "36³ = 46,656",
+   "36² = 1,296",
+   "36⁴ = 1,679,616",
+   "26³ = 17,576"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "3-character password using 0-9 and a-z",
+    "answer": "36³ = 46,656"
+   }
+  ],
+  "explain": "عدد الرموز المتاحة = 10 أرقام + 26 حرف = 36 رمز. وكل خانة في الباسورد بتاخد أي رمز منهم، فعدد الاحتمالات = 36×36×36 = 36³ = 46,656 احتمال."
+ },
+ {
+  "id": "3.2-Q5",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "mc",
+  "stem": "Choose the one thing that can be prevented by using a one-time password.",
+  "options": [
+   "Password theft during transmission over a network.",
+   "Tampering with confidential files after unauthorized access.",
+   "Infection by a virus through malicious software.",
+   "Unauthorized access using a leaked password."
+  ],
+  "answer": "D",
+  "answerIndex": 3,
+  "explain": "الباسورد لمرة واحدة بيمنع أهم نتيجة للسرية: إن حد يستخدم باسورد مسرّب يدخل حسابك، لأن الباسورد ده بيبقى انتهى. هو مش بيمنع سرقة الباسورد نفسه أثناء الإرسال، ولا بيحمي من الفيروسات، ولا بيصلّح ملفات اتعدلت بعد الدخول."
+ },
+ {
+  "id": "3.2-Q6",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Choose the terms that best fit the blanks [1] to [4] from the options A to F.\n\nTo protect computers and networks from threats such as unauthorized access and computer viruses, various security measures are necessary. For example, determining whether a person is authorized to access a computer or network is called ([1]). As countermeasures against computer viruses, there is the introduction of ([2]) and the ([3]) of hardware and operating systems. Furthermore, a system that hides internal LAN computers from external networks and prevents unauthorized access is called a ([4]).\n\nA. Firewall  B. Antivirus software  C. Encryption  D. Authentication  E. Update  F. Security hole",
+  "choices": [
+   "Firewall",
+   "Antivirus software",
+   "Encryption",
+   "Authentication",
+   "Update",
+   "Security hole"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Determining whether a person is authorized to access",
+    "answer": "Authentication"
+   },
+   {
+    "label": "[2]",
+    "text": "Introduced as a countermeasure against viruses",
+    "answer": "Antivirus software"
+   },
+   {
+    "label": "[3]",
+    "text": "Done to hardware and operating systems to close weaknesses",
+    "answer": "Update"
+   },
+   {
+    "label": "[4]",
+    "text": "Hides internal LAN computers from external networks",
+    "answer": "Firewall"
+   }
+  ],
+  "explain": "التأكد إن الشخص ده مسموح له يدخل = المصادقة (Authentication). مواجهة الفيروسات = تركيب برنامج مضاد للفيروسات + تحديث الهاردوير ونظام التشغيل. والجدار الناري (Firewall) بيخفي أجهزة الشبكة الداخلية عن الشبكات الخارجية ويمنع الدخول غير المصرح به."
+ },
+ {
+  "id": "3.2-Q7",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "tf",
+  "tlabel": "Write the term",
+  "stem": "What is the term for restricting access so that only specific users can operate a computer system or network?",
+  "choices": [
+   "Access control",
+   "Authentication",
+   "Encryption",
+   "Authorization"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "Restricting system or network use to specific users only",
+    "answer": "Access control"
+   }
+  ],
+  "explain": "التحكم في الوصول (Access control) هو تقييد استخدام النظام أو الشبكة على مستخدمين معينين بس. المصادقة بتتأكد مين انت، والتحكم في الوصول بيحدد بعد كده تقدر تعمل إيه."
+ },
+ {
+  "id": "3.2-Q8",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "tf",
+  "tlabel": "Write the answer",
+  "stem": "If a password uses 26 characters (A to Z), how many times greater is the maximum number of brute-force attempts needed when the length goes from 4 characters to 6 characters?",
+  "choices": [
+   "26² = 676 times",
+   "26⁴ = 456,976 times",
+   "26² = 52 times",
+   "2 × 26 = 52 times"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "From 4 characters to 6 characters",
+    "answer": "26² = 676 times"
+   }
+  ],
+  "explain": "احتمالات 4 خانات = 26⁴، واحتمالات 6 خانات = 26⁶. النسبة بينهم = 26⁶ ÷ 26⁴ = 26² = 676 مرة. كل ما تزوّد خانة، عدد المحاولات اللازمة لفتح الباسورد بيتضرب في 26."
+ },
+ {
+  "id": "3.2-Q9",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "mc",
+  "stem": "Choose the one threat that can be prevented by using a one-time password.",
+  "options": [
+   "Theft of a user ID through social engineering.",
+   "Unauthorized access through brute-force attacks.",
+   "Unauthorized access using a leaked password.",
+   "Virus infection through a security hole."
+  ],
+  "answer": "C",
+  "answerIndex": 2,
+  "explain": "الباسورد لمرة واحدة بيبطل بعد الاستخدام، فالباسورد المسرّب مش هيفيد حد. لكنه مش بيمنع إن حد ياخد اسم المستخدم بالهندسة الاجتماعية، ولا بيمنع تخمين الباسورد بالقوة الغاشمة (ده بيقلله مش يمنعه)، ولا ليه علاقة بالفيروسات."
+ },
+ {
+  "id": "3.2-Q10",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Choose the terms that best fit the blanks [1] to [5] from the options A to F.\n\nSystem administrators must install a ([1]) to prevent unauthorized access from outside the system and to minimize data tampering or leakage. In order to deal with the constant emergence of new ([2]), it is essential to introduce ([3]) and patch ([4]). To prevent unauthorized access, ([5]) is useful for restricting system or network usage to specific users only.\n\nA. Firewall  B. Antivirus software  C. Security  D. Access control  E. Computer virus  F. Security hole",
+  "choices": [
+   "Firewall",
+   "Antivirus software",
+   "Security",
+   "Access control",
+   "Computer virus",
+   "Security hole"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Installed to prevent unauthorized access from outside",
+    "answer": "Firewall"
+   },
+   {
+    "label": "[2]",
+    "text": "Constantly new ones keep emerging",
+    "answer": "Computer virus"
+   },
+   {
+    "label": "[3]",
+    "text": "Introduced to deal with new viruses",
+    "answer": "Antivirus software"
+   },
+   {
+    "label": "[4]",
+    "text": "Patched to close weaknesses",
+    "answer": "Security hole"
+   },
+   {
+    "label": "[5]",
+    "text": "Restricts system or network usage to specific users",
+    "answer": "Access control"
+   }
+  ],
+  "explain": "الجدار الناري بيمنع الدخول من بره. الفيروسات الجديدة بتظهر باستمرار، فبتدخل برنامج مضاد وبتعمل باتش للثغرات الأمنية (Security hole). والتحكم في الوصول بيقصر استخدام النظام على مستخدمين معينين."
+ },
+ {
+  "id": "3.2-Q11",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "tf",
+  "tlabel": "Write the term",
+  "stem": "What is the name of the authentication method that combines two different elements from \"knowledge\", \"biometric\" and \"possession\"?",
+  "choices": [
+   "Two-factor authentication",
+   "Two-step authentication",
+   "Multi-step authentication",
+   "Biometric authentication"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "Two different elements from knowledge, biometric and possession",
+    "answer": "Two-factor authentication"
+   }
+  ],
+  "explain": "المصادقة الثنائية (Two-factor authentication) بتجمع عنصرين مختلفين من تلاتة: شيء تعرفه (باسورد)، شيء تملكه (موبايل أو كارت)، وصفة في جسمك (بصمة). لو العنصرين من نفس النوع يبقى Two-step مش Two-factor."
+ },
+ {
+  "id": "3.2-Q12",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "tf",
+  "tlabel": "Write the answer",
+  "stem": "If a password can use the digits 0–9 and lowercase letters a–z, how many possible combinations are there for a 4-character password? Give your answer in the form aⁿ.",
+  "choices": [
+   "36⁴ = 1,679,616",
+   "36³ = 46,656",
+   "36⁵ = 60,466,176",
+   "26⁴ = 456,976"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "4-character password using 0-9 and a-z",
+    "answer": "36⁴ = 1,679,616"
+   }
+  ],
+  "explain": "36 رمز (10 أرقام + 26 حرف) في 4 خانات = 36⁴ = 1,679,616 احتمال. لاحظ الفرق: نفس الرموز بس خانة زيادة بترفع الاحتمالات من 46,656 لـ 1,679,616."
+ },
+ {
+  "id": "3.2-Q13",
+  "sec": "Lesson 3-2 · Threats and Countermeasures [2]",
+  "kind": "mc",
+  "stem": "Which of these is two-factor authentication (and not two-step)?",
+  "options": [
+   "A password followed by a fingerprint scan.",
+   "A password followed by a PIN code.",
+   "An IC card followed by an SMS code.",
+   "A fingerprint scan followed by an iris scan."
+  ],
+  "answer": "A",
+  "answerIndex": 0,
+  "explain": "الباسورد = شيء تعرفه (knowledge)، والبصمة = صفة حيوية (biometric)، فالاتنين عنصرين مختلفين = Two-factor. B وC كل واحد فيهم عنصرين من نفس النوع (حاجة تعرفها / حاجة تملكها) = Two-step. D بصمة + قزحية برضه نفس النوع."
+ },
+ {
+  "id": "3.3-Q1",
+  "sec": "Lesson 3-3 · Threats and Countermeasures [3]",
+  "kind": "mc",
+  "stem": "Choose the one that correctly describes phishing.",
+  "options": [
+   "A program that unknowingly steals personal information from inside a computer and sends it to a third party.",
+   "Pretending to be an email from a financial institution to lure someone to a fake website and illegally obtain their PIN or card number.",
+   "Clicking a URL once triggers a false declaration of contract and a demand for a large payment.",
+   "Being billed for a service you don't recognise and being defrauded of money."
+  ],
+  "answer": "B",
+  "answerIndex": 1,
+  "explain": "التصيّد (Phishing) هو إن حد ينتحل صفة جهة موثوقة (بنك مثلاً) بإيميل أو رسالة، ويوديك لموقع مزيف عشان تسجّل الـPIN أو بيانات الكارت. A ده برنامج تجسس (Spyware)، وC احتيال بكليك واحد، وD فاتورة وهمية."
+ },
+ {
+  "id": "3.3-Q2",
+  "sec": "Lesson 3-3 · Threats and Countermeasures [3]",
+  "kind": "multi",
+  "stem": "Choose all that correspond to social engineering.",
+  "options": [
+   "Disabling access to data on a computer and demanding a ransom for its recovery.",
+   "Creating a fake website posing as a bank to steal the PIN of a bank account.",
+   "Eavesdropping on conversations with other users.",
+   "Rummaging through trash to obtain discarded confidential information."
+  ],
+  "answer": "C, D",
+  "answerIdx": [
+   2,
+   3
+  ],
+  "explain": "الهندسة الاجتماعية بتستغل الإنسان نفسه: التنصت على كلام الناس، والتفتيش في الزبالة لجمع أوراق فيها معلومات سرية. A ده برنامج فدية (Ransomware) وB تصيّد (Phishing) — الاتنين هجمات تقنية مش استغلال بشري."
+ },
+ {
+  "id": "3.3-Q3",
+  "sec": "Lesson 3-3 · Threats and Countermeasures [3]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Read the passage, then write the terms that fit blanks [1] and [2].\n\nAs more people use the internet, fraud involving computers and smartphones is also increasing. There are scams where simply clicking a URL on a website is treated as agreeing to a service contract, and a large fee is demanded ([1]), or emails pretending to be from financial institutions lead users to fake websites in order to steal PINs or card numbers ([2]).",
+  "choices": [
+   "One-click fraud",
+   "Phishing",
+   "Skimming",
+   "Ransomware"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Clicking a URL is treated as agreeing to a contract and a large fee is demanded",
+    "answer": "One-click fraud"
+   },
+   {
+    "label": "[2]",
+    "text": "Emails pretending to be from financial institutions lead users to fake websites",
+    "answer": "Phishing"
+   }
+  ],
+  "explain": "ضغطة واحدة على لينك تتحول لعقد وهمي ومطلوب منك مبلغ كبير = احتيال بكليك واحد (One-click fraud). وإيميلات بتنتحل صفة مؤسسة مالية وتوديك لموقع مزيف عشان تسرق الـPIN = تصيّد (Phishing)."
+ },
+ {
+  "id": "3.3-Q4",
+  "sec": "Lesson 3-3 · Threats and Countermeasures [3]",
+  "kind": "tf",
+  "tlabel": "Write the term",
+  "stem": "The passage also says that \"exploiting gaps in human psychology or carelessness can lead to the unauthorized acquisition of information\". What is the term for this activity?",
+  "choices": [
+   "Social engineering",
+   "Phishing",
+   "One-click fraud",
+   "Cracking"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "Exploiting human psychology or carelessness to get information",
+    "answer": "Social engineering"
+   }
+  ],
+  "explain": "استغلال ثغرات النفس البشرية أو الإهمال عشان توصل لمعلومة من غير تصريح = الهندسة الاجتماعية (Social engineering). التصيّد والاحتيال بكليك واحد أمثلة على أساليبها، لكن المصطلح العام هو ده."
+ },
+ {
+  "id": "3.3-Q5",
+  "sec": "Lesson 3-3 · Threats and Countermeasures [3]",
+  "kind": "multi",
+  "stem": "Choose all that are related to your answer in 3.3-Q4.",
+  "options": [
+   "Individuals can communicate with each other over the internet.",
+   "Data on a computer is made inaccessible, and a ransom is demanded for its recovery.",
+   "Eavesdropping on conversations with other users.",
+   "Peeking while someone is entering their user ID or password."
+  ],
+  "answer": "C, D",
+  "answerIdx": [
+   2,
+   3
+  ],
+  "explain": "الهندسة الاجتماعية هي استغلال الإنسان: التنصت على محادثات المستخدمين، وبصّ البصر على حد وهو بيكتب اسم المستخدم والباسورد. A مجرد ميزة إنترنت، وB برنامج فدية وهو هجوم تقني."
+ },
+ {
+  "id": "3.3-Q6",
+  "sec": "Lesson 3-3 · Threats and Countermeasures [3]",
+  "kind": "tf",
+  "tlabel": "Matching",
+  "stem": "For each sentence, choose the most closely related option from A to E.\n\nA. Phishing  B. One-click fraud  C. Skimming  D. Information security policy  E. Social engineering",
+  "choices": [
+   "Phishing",
+   "One-click fraud",
+   "Skimming",
+   "Information security policy",
+   "Social engineering"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Being charged a usage fee simply by clicking a link, as if you had signed a contract",
+    "answer": "One-click fraud"
+   },
+   {
+    "label": "[2]",
+    "text": "Pretending to be a financial institution to trick users into entering their ID and password, which are then misused",
+    "answer": "Phishing"
+   },
+   {
+    "label": "[3]",
+    "text": "A basic policy established by a company to maintain information security",
+    "answer": "Information security policy"
+   },
+   {
+    "label": "[4]",
+    "text": "Illegally extracting information from someone else's credit card or bank card",
+    "answer": "Skimming"
+   }
+  ],
+  "explain": "احتيال بكليك واحد = رسوم على ضغطة لينك. التصيّد = انتحال صفة مؤسسة مالية. سياسة أمن المعلومات = السياسة الأساسية اللي الشركة بتحطها. وسحب بيانات الكارت أو بطاقة البنك بطريقة غير قانونية = Skimming."
+ },
+ {
+  "id": "3.3-Q7",
+  "sec": "Lesson 3-3 · Threats and Countermeasures [3]",
+  "kind": "multi",
+  "stem": "Choose all that fall under social engineering.",
+  "options": [
+   "Calling from outside while pretending to be an employee, in order to extract confidential internal information.",
+   "Being billed for a fictitious service you don't recognise and being defrauded of money.",
+   "Rummaging through trash to obtain discarded confidential information.",
+   "Running a program that causes malicious software to be downloaded without the user's knowledge."
+  ],
+  "answer": "A, C",
+  "answerIdx": [
+   0,
+   2
+  ],
+  "explain": "الاتصال من بره وانتحال صفة موظف عشان تاخد معلومات سرية، والتفتيش في الزبالة: الاتنين استغلال بشري = هندسة اجتماعية. B فاتورة وهمية (احتيال مالي)، وD برنامج بيحمّل برمجيات خبيثة (هجوم تقني)."
+ },
+ {
+  "id": "3.3-Q8",
+  "sec": "Lesson 3-3 · Threats and Countermeasures [3]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Complete the three levels of an information security policy, from the top down: [1], [2], [3].",
+  "choices": [
+   "Basic Policy",
+   "Security Standards",
+   "Implementation Procedures and Operational Rules"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Top level",
+    "answer": "Basic Policy"
+   },
+   {
+    "label": "[2]",
+    "text": "Middle level",
+    "answer": "Security Standards"
+   },
+   {
+    "label": "[3]",
+    "text": "Bottom level",
+    "answer": "Implementation Procedures and Operational Rules"
+   }
+  ],
+  "explain": "سياسة أمن المعلومات بتتبني من فوق لتحت: السياسة الأساسية (Basic Policy) اللي بتحدد الاتجاه العام، بعدها معايير الأمن (Security Standards) اللي بتفصّل القواعد، وفي الآخر إجراءات التنفيذ والقواعد التشغيلية (Implementation Procedures and Operational Rules)."
+ },
+ {
+  "id": "3.4-Q1",
+  "sec": "Lesson 3-4 · Information Technology for Safety [1]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Complete the sentences with blanks [1] to [4].\n\nWhen sending information, the technology used to prevent it from being leaked or tampered with by anyone other than the intended recipient is called ([1]). The original data before encryption is called ([2]), and the act of converting the ciphertext back into plaintext is called ([3]). During both ([1]) and ([3]), something called a ([4]) is used.",
+  "choices": [
+   "Encryption",
+   "Plaintext",
+   "Decryption",
+   "Key",
+   "Ciphertext"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "The technology that stops anyone other than the recipient reading or changing the data",
+    "answer": "Encryption"
+   },
+   {
+    "label": "[2]",
+    "text": "The original data before encryption",
+    "answer": "Plaintext"
+   },
+   {
+    "label": "[3]",
+    "text": "Converting the ciphertext back into plaintext",
+    "answer": "Decryption"
+   },
+   {
+    "label": "[4]",
+    "text": "Used during both encryption and decryption",
+    "answer": "Key"
+   }
+  ],
+  "explain": "التشفير (Encryption) بيمنع أي حد غير المستلم إنه يقرأ أو يعدّل البيانات. البيانات الأصلية قبل التشفير اسمها Plaintext، والرجوع بيها من النص المشفر اسمه Decryption. وفي الاتنين بنستخدم المفتاح (Key)."
+ },
+ {
+  "id": "3.4-Q2",
+  "sec": "Lesson 3-4 · Information Technology for Safety [1]",
+  "kind": "tf",
+  "tlabel": "S / P",
+  "stem": "Write \"S\" if the statement refers to symmetric key encryption, or \"P\" if it refers to public key encryption.",
+  "choices": [
+   "S. Symmetric key",
+   "P. Public key"
+  ],
+  "items": [
+   {
+    "label": "A",
+    "text": "The encryption key is made public, and encryption is done with the public key while decryption is done with the private key.",
+    "answer": "P. Public key"
+   },
+   {
+    "label": "B",
+    "text": "Encryption uses separate keys held by the recipient, one for encryption and one for decryption.",
+    "answer": "P. Public key"
+   },
+   {
+    "label": "C",
+    "text": "Compared to the other method, encryption and decryption are faster.",
+    "answer": "S. Symmetric key"
+   },
+   {
+    "label": "D",
+    "text": "Compared to the other method, exchanging the key is more difficult.",
+    "answer": "S. Symmetric key"
+   }
+  ],
+  "explain": "في التشفير بالمفتاح العام: مفتاح عام للتشفير ومفتاح خاص للفك، والمفاتيح دي عند المستلم. وفي التشفير المتماثل: مفتاح واحد مشترك، أسرع في التشفير والفك، لكن توزيع المفتاح على الطرفين أصعب."
+ },
+ {
+  "id": "3.4-Q3",
+  "sec": "Lesson 3-4 · Information Technology for Safety [1]",
+  "kind": "tf",
+  "tlabel": "Write the term",
+  "stem": "What is the name of the hybrid encryption method that combines symmetric key encryption and public key encryption?",
+  "choices": [
+   "Session key method",
+   "Hybrid key method",
+   "Shared key method",
+   "Public key method"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "Combines symmetric and public key encryption",
+    "answer": "Session key method"
+   }
+  ],
+  "explain": "طريقة مفتاح الجلسة (Session key method) بتجمع الاتنين: بتستخدم التشفير بالمفتاح العام عشان تنقل مفتاح مشترك بأمان، وبعد كده البيانات نفسها بتتشفر بالمفتاح المتماثل لأنه أسرع."
+ },
+ {
+  "id": "3.4-Q4",
+  "sec": "Lesson 3-4 · Information Technology for Safety [1]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "The diagram shows public key encryption. Choose the terms for blanks [1] to [10]. The same option may be used more than once.\n\nSender side: ([1]) Hello → ([2]) using the ([3]) of ([4]) → ciphertext ([5])\nReceiver side: ciphertext ([6]) → ([7]) using the ([8]) of ([9]) → Hello ([10])\n\nA. Plaintext  B. Ciphertext  C. Decryption  D. Encryption  E. Encoding  F. Shared key  G. Public key  H. Private key  I. Sender  J. Recipient",
+  "choices": [
+   "Plaintext",
+   "Ciphertext",
+   "Decryption",
+   "Encryption",
+   "Encoding",
+   "Shared key",
+   "Public key",
+   "Private key",
+   "Sender",
+   "Recipient"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "\"Hello\" before anything happens on the sender side",
+    "answer": "Plaintext"
+   },
+   {
+    "label": "[2]",
+    "text": "The act done to \"Hello\" on the sender side",
+    "answer": "Encryption"
+   },
+   {
+    "label": "[3]",
+    "text": "The key used for that act",
+    "answer": "Public key"
+   },
+   {
+    "label": "[4]",
+    "text": "Whose key that is",
+    "answer": "Recipient"
+   },
+   {
+    "label": "[5]",
+    "text": "What travels over the network",
+    "answer": "Ciphertext"
+   },
+   {
+    "label": "[6]",
+    "text": "What arrives at the receiver",
+    "answer": "Ciphertext"
+   },
+   {
+    "label": "[7]",
+    "text": "The act done at the receiver",
+    "answer": "Decryption"
+   },
+   {
+    "label": "[8]",
+    "text": "The key used for that act at the receiver",
+    "answer": "Private key"
+   },
+   {
+    "label": "[9]",
+    "text": "Whose private key that is",
+    "answer": "Recipient"
+   },
+   {
+    "label": "[10]",
+    "text": "\"Hello\" again after decryption",
+    "answer": "Plaintext"
+   }
+  ],
+  "explain": "في التشفير بالمفتاح العام: المرسل بيشفّر النص الأصلي (Plaintext) بالمفتاح العام بتاع المستلم، والناتج هو النص المشفر (Ciphertext) اللي بيمشي على الشبكة. المستلم بيفك التشفير (Decryption) بمفتاحه الخاص (Private key) ويرجع \"Hello\" نص عادي تاني."
+ },
+ {
+  "id": "3.4-Q5",
+  "sec": "Lesson 3-4 · Information Technology for Safety [1]",
+  "kind": "tf",
+  "tlabel": "S / P",
+  "stem": "Write \"S\" for symmetric key encryption or \"P\" for public key encryption.",
+  "choices": [
+   "S. Symmetric key",
+   "P. Public key"
+  ],
+  "items": [
+   {
+    "label": "A",
+    "text": "A separate key must be prepared for each sender.",
+    "answer": "S. Symmetric key"
+   },
+   {
+    "label": "B",
+    "text": "The same key is used by the sender for both encryption and decryption.",
+    "answer": "S. Symmetric key"
+   },
+   {
+    "label": "C",
+    "text": "Encryption and decryption are slower compared to the other method.",
+    "answer": "P. Public key"
+   },
+   {
+    "label": "D",
+    "text": "Exchanging the key is easier compared to the other method.",
+    "answer": "P. Public key"
+   }
+  ],
+  "explain": "في المتماثل مفتاح واحد مشترك، فلو بتتكلم مع ناس كتير لازم مفتاح مختلف لكل مرسل، وهو أسرع. في المفتاح العام توزيع المفتاح أسهل (العام بينشر)، بس التشفير والفك أبطأ."
+ },
+ {
+  "id": "3.4-Q6",
+  "sec": "Lesson 3-4 · Information Technology for Safety [1]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "The diagram shows symmetric key encryption. Choose the terms for blanks [1] to [10]. The same option may be used more than once.\n\nSender side: ([1]) Hello → ([2]) using the ([3]) of ([4]) → ciphertext ([5])\nReceiver side: ciphertext ([6]) → ([7]) using the ([8]) of ([9]) → Hello ([10])\n\nA. Plaintext  B. Ciphertext  C. Decryption  D. Encryption  E. Encoding  F. Shared key  G. Public key  H. Private key  I. Sender  J. Recipient",
+  "choices": [
+   "Plaintext",
+   "Ciphertext",
+   "Decryption",
+   "Encryption",
+   "Encoding",
+   "Shared key",
+   "Public key",
+   "Private key",
+   "Sender",
+   "Recipient"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "\"Hello\" before anything happens on the sender side",
+    "answer": "Plaintext"
+   },
+   {
+    "label": "[2]",
+    "text": "The act done to \"Hello\" on the sender side",
+    "answer": "Encryption"
+   },
+   {
+    "label": "[3]",
+    "text": "The key used for that act",
+    "answer": "Shared key"
+   },
+   {
+    "label": "[4]",
+    "text": "Who holds that key on the sending side",
+    "answer": "Sender"
+   },
+   {
+    "label": "[5]",
+    "text": "What travels over the network",
+    "answer": "Ciphertext"
+   },
+   {
+    "label": "[6]",
+    "text": "What arrives at the receiver",
+    "answer": "Ciphertext"
+   },
+   {
+    "label": "[7]",
+    "text": "The act done at the receiver",
+    "answer": "Decryption"
+   },
+   {
+    "label": "[8]",
+    "text": "The key used for that act at the receiver",
+    "answer": "Shared key"
+   },
+   {
+    "label": "[9]",
+    "text": "Who holds that key on the receiving side",
+    "answer": "Sender"
+   },
+   {
+    "label": "[10]",
+    "text": "\"Hello\" again after decryption",
+    "answer": "Plaintext"
+   }
+  ],
+  "explain": "في التشفير المتماثل نفس المفتاح المشترك (Shared key) بيستخدمه المرسل في التشفير والمستلم في الفك، عشان كده مفيش مفتاح عام ولا خاص هنا. والباقي زي أي تشفير: نص أصلي → نص مشفر → نص أصلي."
+ },
+ {
+  "id": "3.4-Q7",
+  "sec": "Lesson 3-4 · Information Technology for Safety [1]",
+  "kind": "mc",
+  "stem": "Choose the one that best describes a characteristic of symmetric key encryption when compared with public key encryption.",
+  "options": [
+   "It uses different keys for encryption and decryption.",
+   "It allows fast encryption and decryption.",
+   "It enables safer distribution of keys.",
+   "It makes key management easier when communicating with many different parties."
+  ],
+  "answer": "B",
+  "answerIndex": 1,
+  "explain": "أهم ميزة للتشفير المتماثل إنه سريع في التشفير والفك، عشان كده بيتستخدم للبيانات نفسها في طريقة مفتاح الجلسة. أما استخدام مفاتيح مختلفة، وتوزيع آمن، وسهولة إدارة المفاتيح مع أطراف كتير، فدي ميزات التشفير بالمفتاح العام."
+ },
+ {
+  "id": "3.4-Q8",
+  "sec": "Lesson 3-4 · Information Technology for Safety [1]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Complete the comparison: symmetric key encryption is [1] than public key encryption, but a different shared key is needed for each [2]. Public key encryption is [3] but key management is [4].",
+  "choices": [
+   "faster",
+   "slower",
+   "sender",
+   "recipient",
+   "easier",
+   "harder"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Symmetric key encryption is ___ than public key encryption",
+    "answer": "faster"
+   },
+   {
+    "label": "[2]",
+    "text": "A different shared key is needed for each ___",
+    "answer": "sender"
+   },
+   {
+    "label": "[3]",
+    "text": "Public key encryption is ___",
+    "answer": "slower"
+   },
+   {
+    "label": "[4]",
+    "text": "But key management is ___",
+    "answer": "easier"
+   }
+  ],
+  "explain": "المتماثل أسرع لكن محتاج مفتاح مشترك مختلف لكل مرسل، فإدارتها بتصعب مع العدد الكبير. المفتاح العام أبطأ لكن إدارة المفاتيح أسهل لأن المفتاح العام بينشر والمفتاح الخاص بيفضل مع صاحبه."
+ },
+ {
+  "id": "3.5-Q1",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "tf",
+  "tlabel": "○ / ×",
+  "stem": "Mark ○ (correct) or × (incorrect) for each statement about hash values.",
+  "choices": [
+   "○ Correct",
+   "× Incorrect"
+  ],
+  "items": [
+   {
+    "label": "A",
+    "text": "If one character in the original data is changed, only one character in the resulting hash value will change.",
+    "answer": "× Incorrect"
+   },
+   {
+    "label": "B",
+    "text": "A digital signature is created by encrypting the hash value of the document with a private key.",
+    "answer": "○ Correct"
+   },
+   {
+    "label": "C",
+    "text": "It is difficult to restore the original message from its hash value.",
+    "answer": "○ Correct"
+   },
+   {
+    "label": "D",
+    "text": "Even if the documents are different, the hash values from the same hash function will always be the same.",
+    "answer": "× Incorrect"
+   }
+  ],
+  "explain": "لو اتغير حرف واحد في البيانات، قيمة الهاش كلها بتتغير، مش حرف واحد بس (A غلط). التوقيع الرقمي = تشفير قيمة الهاش بالمفتاح الخاص (B صح). ومينفعش ترجع الرسالة الأصلية من قيمة الهاش (C صح). وأي مستندين مختلفين بيدّوا قيمتين هاش مختلفتين (D غلط)."
+ },
+ {
+  "id": "3.5-Q2",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Fill in the blanks [1] to [4].\n\nThe sender generates a ([1]) from the data and encrypts it using their ([2]). This is called a ([3]), and the sender sends both the data and the digital signature to the recipient. The recipient decrypts the signature using the sender's ([4]) to recover the original ([1]), and generates a ([1]) from the received data with the same hash function. If the two match, the data is from the sender and has not been tampered with.",
+  "choices": [
+   "hash value",
+   "private key",
+   "public key",
+   "digital signature",
+   "digital certificate"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Generated from the data by the sender",
+    "answer": "hash value"
+   },
+   {
+    "label": "[2]",
+    "text": "The sender's key used to encrypt it",
+    "answer": "private key"
+   },
+   {
+    "label": "[3]",
+    "text": "The result of encrypting that value with that key",
+    "answer": "digital signature"
+   },
+   {
+    "label": "[4]",
+    "text": "The sender's key the recipient uses to decrypt the signature",
+    "answer": "public key"
+   }
+  ],
+  "explain": "المرسل بيطلع قيمة هاش من البيانات ويشفّرها بمفتاحه الخاص، والناتج ده هو التوقيع الرقمي. المستلم بيفك التوقيع بمفتاح المرسل العام ويرجع قيمة الهاش، ويحسب هو كمان قيمة هاش من البيانات اللي وصلته؛ لو الاتنين زي بعض يبقى البيانات من المرسل فعلاً ومحصلش تلاعب."
+ },
+ {
+  "id": "3.5-Q3",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "tf",
+  "tlabel": "Write the term",
+  "stem": "What is the name of the technology used to encrypt communication between a web server and a web browser?",
+  "choices": [
+   "SSL/TLS",
+   "HTTPS",
+   "Digital certificate",
+   "VPN"
+  ],
+  "items": [
+   {
+    "label": "",
+    "text": "Encrypts communication between a web server and a browser",
+    "answer": "SSL/TLS"
+   }
+  ],
+  "explain": "التقنية اللي بتشفّر الاتصال بين سيرفر الموقع والمتصفح هي SSL/TLS، واللينك بيبدأ بـ https://. شهادة التوقيع الرقمي جزء من العملية، لكن اسم التقنية نفسها SSL/TLS."
+ },
+ {
+  "id": "3.5-Q4",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Choose the terms that best fit the blanks [1] to [6] from the options A to J.\n\nTo let the recipient verify that data was created by the real sender and was not tampered with, there is a technology called ([1]). It is created by generating a ([2]) from the plaintext, then encrypting it with the ([3]). The recipient decrypts it using the ([4]). If the resulting ([2]) matches the ([2]) generated from the received plaintext, the data is intact. However, this alone cannot prevent impersonation, so a third-party organization called a ([5]) issues a ([6]) to guarantee that the public key belongs to the sender.",
+  "choices": [
+   "Digital signature",
+   "Hash value",
+   "Sender's private key",
+   "Sender's public key",
+   "Recipient's private key",
+   "Recipient's public key",
+   "Certification authority (CA)",
+   "Digital certificate"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "Technology that proves the data came from the real sender and was not tampered with",
+    "answer": "Digital signature"
+   },
+   {
+    "label": "[2]",
+    "text": "Generated from the plaintext",
+    "answer": "Hash value"
+   },
+   {
+    "label": "[3]",
+    "text": "Used to encrypt that value",
+    "answer": "Sender's private key"
+   },
+   {
+    "label": "[4]",
+    "text": "The recipient decrypts the signature with this",
+    "answer": "Sender's public key"
+   },
+   {
+    "label": "[5]",
+    "text": "Third-party organization that guarantees who owns the public key",
+    "answer": "Certification authority (CA)"
+   },
+   {
+    "label": "[6]",
+    "text": "What that organization issues",
+    "answer": "Digital certificate"
+   }
+  ],
+  "explain": "التوقيع الرقمي بيتعمل من قيمة هاش للبيانات بتتشفر بالمفتاح الخاص للمرسل، والمستلم بيفكها بمفتاح المرسل العام ويقارن. ولأن ده لوحده مش بيمنع انتحال الشخصية، فيه جهة خارجية موثوقة اسمها جهة إصدار الشهادات (CA) بتطلع شهادة رقمية تأكد إن المفتاح العام ده فعلاً بتاع المرسل."
+ },
+ {
+  "id": "3.5-Q5",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Choose the terms for blanks [1] and [2] from A to D.\n\nA. Different  B. Same  C. Possible  D. Impossible",
+  "choices": [
+   "Different",
+   "Same",
+   "Possible",
+   "Impossible"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "The same data is always converted into the ___ hash value",
+    "answer": "Same"
+   },
+   {
+    "label": "[2]",
+    "text": "It is ___ to restore the original data from the converted hash value",
+    "answer": "Impossible"
+   }
+  ],
+  "explain": "نفس البيانات بتدّي دايماً نفس قيمة الهاش (عشان كده بنقدر نقارن ونكتشف التلاعب)، ومينفعش ترجع البيانات الأصلية من قيمة الهاش، لأن الهاش اتجاه واحد."
+ },
+ {
+  "id": "3.5-Q6",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "Choose the terms for blanks [1] to [6] from A to G.\n\nWhen the URL of a web page begins with \"https://\", encryption using ([1]) is being performed. In ([1]), encryption uses a ([4]) that combines ([2]) and ([3]). It also helps prevent phishing towards a fake website by attaching a ([6]) issued by a ([5]).\n\nA. Public key encryption  B. Symmetric key encryption  C. Session key method  D. Digital certificate  E. Digital signature  F. SSL/TLS  G. Certification authority (CA)",
+  "choices": [
+   "Public key encryption",
+   "Symmetric key encryption",
+   "Session key method",
+   "Digital certificate",
+   "Digital signature",
+   "SSL/TLS",
+   "Certification authority (CA)"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "The encryption used when the URL starts with https://",
+    "answer": "SSL/TLS"
+   },
+   {
+    "label": "[2]",
+    "text": "One of the two methods combined inside it",
+    "answer": "Public key encryption"
+   },
+   {
+    "label": "[3]",
+    "text": "The other method combined inside it",
+    "answer": "Symmetric key encryption"
+   },
+   {
+    "label": "[4]",
+    "text": "The method that combines the two",
+    "answer": "Session key method"
+   },
+   {
+    "label": "[5]",
+    "text": "The organization that issues the certificate",
+    "answer": "Certification authority (CA)"
+   },
+   {
+    "label": "[6]",
+    "text": "What is attached to the site to prove it is real",
+    "answer": "Digital certificate"
+   }
+  ],
+  "explain": "https:// معناه تشفير SSL/TLS. جوه SSL/TLS بيتم استخدام طريقة مفتاح الجلسة اللي بتجمع التشفير بالمفتاح العام (لنقل المفتاح) والتشفير المتماثل (لتشفير البيانات). والموقع بيعرض شهادة رقمية من جهة إصدار شهادات (CA) عشان تتيقن إنه مش موقع مزيف."
+ },
+ {
+  "id": "3.5-Q7",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "mc",
+  "stem": "Choose the one that correctly describes a function of SSL/TLS.",
+  "options": [
+   "Generates one-time passwords for user authentication on websites.",
+   "Encrypts communication between the web browser and the web server.",
+   "Filters communication to unauthorized websites.",
+   "Detects viruses that spread through networks."
+  ],
+  "answer": "B",
+  "answerIndex": 1,
+  "explain": "وظيفة SSL/TLS هي تشفير الاتصال بين المتصفح والسيرفر، عشان محدش في النص يقدر يقرأ أو يعدّل البيانات. هو مش بيعمل باسوردات لمرة واحدة، ولا بيفلتر المواقع (ده شغل الفلترة)، ولا بيكتشف فيروسات."
+ },
+ {
+  "id": "3.5-Q8",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "tf",
+  "tlabel": "Fill in the blanks",
+  "stem": "The diagram shows the mechanism of a digital signature. Choose the terms for blanks [1] to [8] from the word bank A to H. The same letter may be used more than once.\n\nSender: Hello (plaintext) → hash function → 06fe3f3e ([1]) → ([2]) of ([3]) → sent\nReceiver: Hello ([4]) → hash function → ([5]) → match? | ([6]) of ([7]) → ([8])\n\nA. Sender  B. Recipient  C. Shared key  D. Private key  E. Public key  F. Hash value  G. Digital signature  H. Electronic authentication",
+  "choices": [
+   "Hash value",
+   "Private key",
+   "Public key",
+   "Sender",
+   "Recipient",
+   "Digital signature",
+   "Shared key",
+   "Electronic authentication"
+  ],
+  "items": [
+   {
+    "label": "[1]",
+    "text": "What 06fe3f3e is",
+    "answer": "Hash value"
+   },
+   {
+    "label": "[2]",
+    "text": "The key used to encrypt it on the sender side",
+    "answer": "Private key"
+   },
+   {
+    "label": "[3]",
+    "text": "Who owns that private key",
+    "answer": "Sender"
+   },
+   {
+    "label": "[4]",
+    "text": "What arrives at the receiver together with Hello",
+    "answer": "Digital signature"
+   },
+   {
+    "label": "[5]",
+    "text": "What the receiver computes from the received Hello",
+    "answer": "Hash value"
+   },
+   {
+    "label": "[6]",
+    "text": "The key the receiver uses to decrypt the signature",
+    "answer": "Public key"
+   },
+   {
+    "label": "[7]",
+    "text": "Whose public key that is",
+    "answer": "Sender"
+   },
+   {
+    "label": "[8]",
+    "text": "What the decrypted signature should equal",
+    "answer": "Hash value"
+   }
+  ],
+  "explain": "المرسل بيحوّل \"Hello\" بقيمة هاش (06fe3f3e) ويشفّرها بمفتاحه الخاص، فيطلع التوقيع الرقمي وبيبعت الاتنين. المستلم بيحسب قيمة هاش من الرسالة اللي وصلته، وبيفك التوقيع بمفتاح المرسل العام، ولو قيمة الهاش اللي طلعت من الفك زي اللي حسبها بنفسه يبقى الرسالة سليمة ومن المرسل."
+ },
+ {
+  "id": "3.5-Q9",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "mc",
+  "stem": "Choose the one that appropriately describes something related to an email with a digital signature.",
+  "options": [
+   "Garbled text is more likely to occur during transmission of the email.",
+   "It allows you to confirm whether the email was sent from the correct sender.",
+   "It prevents the contents of the email from being intercepted during transmission.",
+   "It prevents the contents of the email from being lost."
+  ],
+  "answer": "B",
+  "answerIndex": 1,
+  "explain": "التوقيع الرقمي بيأكد هوية المرسل وإن المحتوى متغيّرش، فتقدر تتأكد إن الإيميل فعلاً من صاحبه. لكنه مش بيمنع اعتراض الإيميل أثناء الإرسال (ده شغل التشفير)، ولا بيمنع فقدانه، ومش بيزوّد احتمال إن النص يطلع مشوّه."
+ },
+ {
+  "id": "3.5-Q10",
+  "sec": "Lesson 3-5 · Information Technology for Safety [2]",
+  "kind": "multi",
+  "stem": "Choose all that correctly describe SSL/TLS.",
+  "options": [
+   "SSL is the predecessor of TLS, and TLS is currently the mainstream standard in use.",
+   "It is a function that restricts access to harmful or illegal websites based on certain conditions.",
+   "URLs that begin with \"http://\" are encrypted using SSL/TLS.",
+   "SSL/TLS encrypts communication using a session key method that combines symmetric and public key encryption."
+  ],
+  "answer": "A, D",
+  "answerIdx": [
+   0,
+   3
+  ],
+  "explain": "SSL هو النسخة القديمة وTLS هو المعيار الحالي، وSSL/TLS بيشفّر بطريقة مفتاح الجلسة اللي بتجمع المتماثل والعام. B وصف للفلترة مش للتشفير، وC غلط لأن اللي بيبدأ بـ http:// مش مشفّر — المشفر هو https://."
+ }
+];
+
+
+</script>
+<script>
+const LET = 'ABCDEFGH';
+const total = QUESTIONS.length;
+const st = { ans: {}, idx: -1, done: false, confirm: false, marks: {}, grid: false, elapsed: 0, timer: null, gconf: false };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const qid = (q) => 'q-' + q.id.replace(/\s/g, '_');
+
+function partsOf(q) {
+  if (q.kind === 'mc') return [{ key: q.id, ok: (a) => a === q.answerIndex }];
+  if (q.kind === 'multi') return [{ key: q.id, ok: (a) => Array.isArray(a) && a.length === q.answerIdx.length && q.answerIdx.every((i) => a.includes(i)) }];
+  return q.items.map((it, i) => ({ key: q.id + '#' + i, ok: (a) => a === it.answer }));
+}
+const isCorrect = (q) => partsOf(q).every((p) => p.ok(st.ans[p.key]));
+const isAnswered = (q) => partsOf(q).every((p) => { const v = st.ans[p.key]; return Array.isArray(v) ? v.length > 0 : v !== undefined; });
+const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function typeLabel(q) {
+  if (q.tlabel) return q.tlabel;
+  if (q.kind === 'mc') return q.options.length === 2 && /true/i.test(q.options[0]) ? 'True / False' : 'Multiple choice';
+  if (q.kind === 'multi') return 'Choose all that apply';
+  if (q.kind === 'tf') return 'True / False';
+  return 'Matching';
+}
+
+function opt(tag, label, state, done, square, act) {
+  const mark = done && state === 'right' ? '✓' : done && state === 'wrong' ? '✗' : '';
+  return `<button type="button" class="qz-opt qz-${state}" data-act="${act}" aria-pressed="${state === 'picked'}"><span class="qz-tag ${square ? 'qz-sq' : ''}" aria-hidden="true">${esc(tag)}</span><span class="qz-otxt">${esc(label)}</span><span class="qz-radio" aria-hidden="true">${mark}</span></button>`;
+}
+
+function question(q, done) {
+  let correctText = '', body = '';
+  if (q.kind === 'mc') {
+    correctText = `${LET[q.answerIndex]}) ${q.options[q.answerIndex]}`;
+    body = '<div class="qz-opts">' + q.options.map((o, i) => {
+      const picked = st.ans[q.id] === i;
+      const state = done ? (i === q.answerIndex ? 'right' : picked ? 'wrong' : 'idle') : picked ? 'picked' : 'idle';
+      const tag = q.letters === false ? o.trim()[0] : LET[i];
+      return opt(tag, o, state, done, false, `mc:${i}`);
+    }).join('') + '</div>';
+  } else if (q.kind === 'multi') {
+    correctText = q.answerIdx.map((i) => `${LET[i]}) ${q.options[i]}`).join(', ');
+    const cur = st.ans[q.id] || [];
+    body = '<div class="qz-opts">' + q.options.map((o, i) => {
+      const picked = cur.includes(i), right = q.answerIdx.includes(i);
+      const state = done ? (right ? 'right' : picked ? 'wrong' : 'idle') : picked ? 'picked' : 'idle';
+      return opt(LET[i], o, state, done, true, `multi:${i}`);
+    }).join('') + '</div>';
+  } else {
+    correctText = q.items.map((it) => `${it.label ? it.label + ' ' : ''}${it.answer}`).join(' · ');
+    body = '<div class="qz-items">' + q.items.map((it, n) => {
+      const v = st.ans[q.id + '#' + n];
+      const chips = (it.choices || q.choices).map((c, ci) => {
+        const picked = v === c;
+        const state = done ? (c === it.answer ? 'right' : picked ? 'wrong' : 'idle') : picked ? 'picked' : 'idle';
+        return `<button type="button" class="qz-chip qz-${state}" data-act="item:${n}:${ci}" aria-pressed="${picked}">${esc(c)}</button>`;
+      }).join('');
+      return `<div class="qz-item"><div class="qz-itxt">${it.label ? `<b class="qz-ilb">${esc(it.label)}</b>` : ''}<span>${esc(it.text || '(see the sentence above)')}</span></div><div class="qz-chips">${chips}</div>${done && v !== it.answer ? `<div class="qz-fix">Correct: ${esc(it.answer)}</div>` : ''}</div>`;
+    }).join('') + '</div>';
+  }
+  const ok = done && isCorrect(q);
+  return `<div class="qz-qcard" id="${qid(q)}"><div class="qz-qlabelrow"><span class="qz-qlabel">${typeLabel(q)}</span><span class="qz-qid">${esc(q.id)}</span></div><div class="qz-stem">${esc(q.stem)}</div>${body}${done ? `<div class="qz-expl"><div class="${ok ? 'qz-res qz-resok' : 'qz-res qz-resbad'}">${ok ? '✓ Correct / إجابتك صح' : '✗ Wrong / إجابتك غلط'}</div><div class="qz-ans"><b>Correct answer:</b> ${esc(correctText)}</div><div class="qz-ar" dir="rtl" lang="ar">${esc(q.explain)}</div></div>` : ''}</div>`;
+}
+
+const brand = `<div class="qz-brand"><div class="qz-logo" aria-hidden="true">🔐</div><div><div class="qz-bname">Chapter 3 Self-Test</div><div class="qz-bsub">ICT Secondary 1 · Information Security</div></div></div>`;
+
+function setAns(k, v) { st.ans[k] = v; }
+function reset() { st.ans = {}; st.done = false; st.idx = -1; st.confirm = false; st.gconf = false; st.marks = {}; st.elapsed = 0; st.grid = false; stopTimer(); render(); window.scrollTo(0, 0); }
+function startTimer() { stopTimer(); st.timer = setInterval(() => { st.elapsed++; const t = document.getElementById('timer'); if (t) t.textContent = fmt(st.elapsed); }, 1000); }
+function stopTimer() { if (st.timer) clearInterval(st.timer); st.timer = null; }
+
+function render() {
+  const app = document.getElementById('app');
+  let h = '';
+  if (st.done) {
+    const wrong = QUESTIONS.filter((q) => !isCorrect(q));
+    const score = total - wrong.length, pct = Math.round(score / total * 100);
+    h = `<div class="qz-app">${brand}<div class="qz-hero"><div class="qz-hemoji">${score === total ? '🏆' : pct >= 85 ? '🌟' : pct >= 50 ? '👍' : '📚'}</div><div class="qz-hscore">${score} / ${total}</div><div class="qz-track qz-trackhero"><span style="width:${pct}%"></span></div><div class="qz-hmsg">${score === total ? 'Perfect! You are ready for the exam. / ممتاز!' : pct >= 85 ? 'Very good, almost there. / كويس جدًا.' : 'Review the questions below, then try again. / راجع الأسئلة الغلط وحاول تاني.'}</div><div class="qz-htime">Finished in ${fmt(st.elapsed)} / خلصت في ${fmt(st.elapsed)}</div></div>`;
+    const unans = QUESTIONS.filter((q) => !isAnswered(q)).length;
+    if (unans) h += `<div class="qz-unans">${unans} question${unans > 1 ? 's' : ''} not answered (counted as wrong) / ${unans} سؤال لم تتم الإجابة عنه (محسوب غلط)</div>`;
+    if (wrong.length) h += `<div class="qz-wl"><b>Questions to review / راجع الأسئلة دي</b><div class="qz-links">${wrong.map((q) => `<button type="button" class="qz-jump" data-act="go:${esc(q.id)}">${esc(q.id)}</button>`).join('')}</div></div>`;
+    h += `<div class="qz-sechd">All answers / كل الإجابات</div>` + QUESTIONS.map((q) => `<div><div class="qz-secname">${esc(q.sec)}</div>${question(q, true)}</div>`).join('');
+    h += `<div class="qz-foot">${st.confirm ? '<button type="button" class="qz-next qz-wide" data-act="reset">Yes, start over / ابدأ من الأول</button>' : '<button type="button" class="qz-prev qz-wide" data-act="confirm">Try again / حاول تاني</button>'}</div></div>`;
+  } else if (st.idx < 0) {
+    h = `<div class="qz-app">${brand}<div class="qz-panel"><div class="qz-examrow"><span class="qz-pill">Chapter 3</span><span class="qz-qcount">${total} questions</span></div><p class="qz-how">One question at a time, numbered exactly like your study PDF. Answer and press Next. At the end press "I'm done" to see your score, the correct answers and an Arabic explanation for every question.</p><p class="qz-how qz-arhow" dir="rtl" lang="ar">كل سؤال بيظهر لوحده وبنفس رقمه في ملف المذاكرة. جاوب وادوس Next، وفي الآخر ادوس "خلصت" وهتشوف درجتك والإجابة الصح وشرحها بالعربي لكل سؤال.</p><button type="button" class="qz-next qz-wide" data-act="start">Start / ابدأ</button></div></div>`;
+  } else {
+    const q = QUESTIONS[st.idx], last = st.idx === total - 1, ok = isAnswered(q), marked = !!st.marks[q.id];
+    const cnt = QUESTIONS.filter(isAnswered).length;
+    h = `<div class="qz-app">${brand}<div class="qz-panel"><div class="qz-examrow"><span class="qz-pill">Chapter 3</span><span class="qz-qcount">Question ${st.idx + 1} of ${total}</span></div><div class="qz-toolsrow"><span class="qz-timer"><span aria-hidden="true">🕐</span> <span id="timer">${fmt(st.elapsed)}</span></span><button type="button" class="qz-iconbtn" data-act="grid" aria-label="All questions"><span aria-hidden="true">▦</span></button><button type="button" class="qz-iconbtn ${marked ? 'qz-marked' : ''}" data-act="mark" aria-pressed="${marked}" aria-label="Bookmark this question"><span aria-hidden="true">🔖</span></button></div></div><div class="qz-track"><span style="width:${cnt / total * 100}%"></span></div>${question(q, false)}<div class="qz-navrow"><button type="button" class="qz-prev" ${st.idx === 0 ? 'disabled' : ''} data-act="prev">‹ Previous</button>${last ? `<button type="button" class="qz-next" ${ok ? '' : 'disabled'} data-act="finish">I'm done ✔ خلصت</button>` : `<button type="button" class="qz-next" ${ok ? '' : 'disabled'} data-act="next">Next ›</button>`}</div>${ok ? '' : '<div class="qz-hint">Answer to continue / جاوب عشان تكمل</div>'}<button type="button" class="qz-gradenow" data-act="gradenow">Stop and grade me now ⏹ كفاية كده، صحّحلي دلوقتي</button>`;
+    if (st.gconf) { const un = total - cnt; h += `<div class="qz-overlay" data-act="gcancel"><div class="qz-sheet" data-act="stop"><div class="qz-sheethead"><b>Grade now? / تصحيح دلوقتي؟</b></div><div class="qz-how">You answered ${cnt} of ${total}. ${un} unanswered will count as wrong.<br><span class="qz-arhow">جاوبت ${cnt} من ${total}. الأسئلة اللي فاضلة (${un}) هتتحسب غلط.</span></div><div class="qz-gbtns"><button type="button" class="qz-prev" data-act="gcancel">Keep going / كمّل</button><button type="button" class="qz-next" data-act="finish">Yes, grade me / أيوه صحّح</button></div></div></div>`; }
+    if (st.grid) h += `<div class="qz-overlay" data-act="closegrid"><div class="qz-sheet" data-act="stop"><div class="qz-sheethead"><b>Jump to a question</b><button type="button" class="qz-iconbtn" data-act="closegrid" aria-label="Close">✕</button></div><div class="qz-legend"><span><i class="qz-lg qz-lgdone"></i> Answered</span><span><i class="qz-lg qz-lgmark"></i> Bookmarked</span><span><i class="qz-lg qz-lgcur"></i> Current</span></div><div class="qz-grid">${QUESTIONS.map((x, i) => `<button type="button" class="qz-gcell ${i === st.idx ? 'qz-gcur' : ''} ${isAnswered(x) ? 'qz-gdone' : ''} ${st.marks[x.id] ? 'qz-gmark' : ''}" data-act="jump:${i}">${i + 1}</button>`).join('')}</div></div></div>`;
+    h += '</div>';
+  }
+  app.innerHTML = h;
+}
+
+document.getElementById('app').addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const [a, x, y] = el.dataset.act.split(':');
+  const q = QUESTIONS[st.idx];
+  const top = () => window.scrollTo(0, 0);
+  if (a === 'stop') return;
+  if (a === 'start') { st.idx = 0; startTimer(); render(); top(); }
+  else if (a === 'mc') { setAns(q.id, +x); render(); }
+  else if (a === 'multi') { const cur = st.ans[q.id] || [], i = +x; setAns(q.id, cur.includes(i) ? cur.filter((v) => v !== i) : [...cur, i]); render(); }
+  else if (a === 'item') { setAns(q.id + '#' + x, q.choices[+y]); render(); }
+  else if (a === 'next') { st.idx++; render(); top(); }
+  else if (a === 'prev') { st.idx--; render(); top(); }
+  else if (a === 'gradenow') { st.gconf = true; render(); }
+  else if (a === 'gcancel') { st.gconf = false; render(); }
+  else if (a === 'finish') { st.gconf = false; st.done = true; stopTimer(); render(); top(); }
+  else if (a === 'grid') { st.grid = true; render(); }
+  else if (a === 'closegrid') { st.grid = false; render(); }
+  else if (a === 'jump') { st.idx = +x; st.grid = false; render(); top(); }
+  else if (a === 'mark') { st.marks[q.id] = !st.marks[q.id]; render(); }
+  else if (a === 'confirm') { st.confirm = true; render(); }
+  else if (a === 'reset') reset();
+  else if (a === 'go') { const t = QUESTIONS.find((z) => z.id === x); document.getElementById(qid(t))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+render();
+
+</script>
+</body>
+</html>
