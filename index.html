@@ -1713,7 +1713,7 @@ document.getElementById('app').addEventListener('click', (e) => {
   if (a === 'start') { st.idx = 0; startTimer(); render(); top(); }
   else if (a === 'mc') { setAns(q.id, +x); render(); }
   else if (a === 'multi') { const cur = st.ans[q.id] || [], i = +x; setAns(q.id, cur.includes(i) ? cur.filter((v) => v !== i) : [...cur, i]); render(); }
-  else if (a === 'item') { setAns(q.id + '#' + x, q.choices[+y]); render(); }
+  else if (a === 'item') { setAns(q.id + '#' + x, (q.items[+x].choices || q.choices)[+y]); render(); }
   else if (a === 'next') { st.idx++; render(); top(); }
   else if (a === 'prev') { st.idx--; render(); top(); }
   else if (a === 'gradenow') { st.gconf = true; render(); }
